@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rock Paper Scissors (Python)</title>
+
+  <!-- PyScript -->
+  <link rel="stylesheet" href="https://pyscript.net/releases/2025.11.2/core.css">
+      <script type="module" src="https://pyscript.net/releases/2025.11.2/core.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .choices button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #667eea;
+      color: white;
+    }
+
+    .choices button:hover {
+      background: #5563c1;
+    }
+
+    #output {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .score {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .reset {
+      margin-top: 12px;
+      background: #f5f1f1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>✊✋✌ Rock Paper Scissors</h2>
+
+  <div class="choices">
+    <button py-click="play('rock')">Rock</button>
+    <button py-click="play('paper')">Paper</button>
+    <button py-click="play('scissors')">Scissors</button>
+  </div>
+
+  <div id="output"></div>
+
+  <div class="score" id="score"></div>
+
+  <button class="choices reset" py-click="reset_game()">Reset Game</button>
+</div>
+
+<script type="py" src="./RockScissorsPaper.py"></script>
+
+</body>
+</html>
