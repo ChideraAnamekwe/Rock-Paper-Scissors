@@ -1,49 +1,52 @@
 import random
+from js import document, console, window
 
 user_wins = 0
 computer_wins = 0
-
 options = ["rock", "paper", "scissors"]
 
-options[0]
+def log(message):
+    console.log(f"[PYTHON] {message}")
 
-while True: 
-    user_input =  input("Type Rock/Paper/Scissors of Q to quit: ").lower()
-    if user_input == "q":
-        break
+def play(event):
+    global user_wins, computer_wins
 
-    if user_input not in options:
-        continue
+    # Get which button was clicked
+    user_input = event.target.id
+    computer_pick = random.choice(options)
 
-    random_number = random.randint(0,2)
-    #rock: 0, paper: 1, scissors: 2
-    computer_pick = options [random_number]
-    print("Computer picked", computer_pick + ".")
+    output = document.getElementById("output")
+    score = document.getElementById("score")
 
-    if user_input == "rock" and computer_pick =="scissors":
-        print("you won")
+    log(f"User: {user_input}, Computer: {computer_pick}")
+
+    if user_input == computer_pick:
+        result = "🤝 Draw! Play again."
+    elif (
+        (user_input == "rock" and computer_pick == "scissors") or
+        (user_input == "paper" and computer_pick == "rock") or
+        (user_input == "scissors" and computer_pick == "paper")
+    ):
         user_wins += 1
-        continue
+        result = "🎉 You won!"
+    else:
+        computer_wins += 1
+        result = "❌ You lost!"
 
-    elif user_input == "paper" and computer_pick =="rock":
-        print("you won")
-        user_wins += 1
-        continue
+    output.innerText = f"Computer picked {computer_pick}. {result}"
+    score.innerText = f"You: {user_wins} | Computer: {computer_wins}"
 
-    elif user_input == "scissors" and computer_pick =="paper":
-        print("you won")
-        user_wins += 1
-        continue
+def reset_game(event=None):
+    global user_wins, computer_wins
 
-    elif user_input == computer_pick:
-        print("Draw!!! Play again")
-        user_wins += 0
-        continue
+    user_wins = 0
+    computer_wins = 0
 
-    else: 
-        print("You lost!")
-        computer_wins +=1
+    document.getElementById("output").innerText = "Game reset. Make your move!"
+    document.getElementById("score").innerText = "You: 0 | Computer: 0"
 
-print("You won", user_wins, "times.")
-print("The computer won", computer_wins, "times")
-print ("Goodbye!")
+    log("Game reset")
+
+# Expose functions globally for py-click
+window.play = play
+window.reset_game = reset_game
